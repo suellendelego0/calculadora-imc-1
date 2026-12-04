@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de IMC</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #f0f4f8;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .container {
+      background-color: #ffffff;
+      width: 90%;
+      max-width: 400px;
+      margin-top: 50px;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #1e3a8a;
+      font-size: 1.6rem;
+    }
+
+    .campo {
+      margin-bottom: 15px;
+    }
+
+    .campo > label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    .opcoes-sexo {
+      display: flex;
+      gap: 20px;
+    }
+
+    .opcoes-sexo label {
+      font-weight: normal;
+      cursor: pointer;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+    }
+
+    .resultado {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 6px;
+      background-color: #eff6ff;
+      border-left: 5px solid #2563eb;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .oculto {
+      display: none;
+    }
+
+    footer {
+      width: 100%;
+      background-color: #1e293b;
+      color: #f8fafc;
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+
+    footer p {
+      margin: 4px 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Calculadora de IMC</h1>
+
+    <form id="imc-form">
+      <div class="campo">
+        <label>Sexo:</label>
+        <div class="opcoes-sexo">
+          <label><input type="radio" name="sexo" value="masculino" checked> Masculino</label>
+          <label><input type="radio" name="sexo" value="feminino"> Feminino</label>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="peso">Peso (kg):</label>
+        <input type="number" id="peso" step="0.1" min="1" placeholder="Ex: 70.5" required>
+      </div>
+
+      <div class="campo">
+        <label for="altura">Altura (m):</label>
+        <input type="number" id="altura" step="0.01" min="0.5" max="2.5" placeholder="Ex: 1.75" required>
+      </div>
+
+      <button type="submit">Calcular IMC</button>
+    </form>
+
+    <div id="resultado" class="resultado oculto"></div>
+  </main>
+
+  <footer>
+    <p><strong>Aluno(a):</strong> Seu Nome Completo Aqui</p>
+    <p><strong>Série/Turma:</strong> Ex: 2º Ano - Turma B | <strong>Colégio:</strong> Nome do Seu Colégio</p>
+  </footer>
+
+  <script>
+    document.getElementById('imc-form').addEventListener('submit', function (evento) {
+      evento.preventDefault();
+
+      const sexo = document.querySelector('input[name="sexo"]:checked').value;
+      const peso = parseFloat(document.getElementById('peso').value);
+      const altura = parseFloat(document.getElementById('altura').value);
+      const divResultado = document.getElementById('resultado');
+
+      if (isNaN(peso) || isNaN(altura) || peso <= 0 || altura <= 0) {
+        divResultado.innerHTML = 'Por favor, insira valores válidos.';
+        divResultado.classList.remove('oculto');
+        return;
+      }
+
+      const imc = peso / (altura * altura);
+      let classificacao = '';
+
+      if (sexo === 'feminino') {
+        if (imc < 19.1) {
+          classificacao = 'Abaixo do peso';
+        } else if (imc <= 25.8) {
+          classificacao = 'Peso normal';
+        } else if (imc <= 27.3) {
+          classificacao = 'Marginalmente acima do peso';
+        } else if (imc <= 32.3) {
+          classificacao = 'Acima do peso ideal';
+        } else {
+          classificacao = 'Obesidade';
+        }
+      } else {
+        if (imc < 20.7) {
+          classificacao = 'Abaixo do peso';
+        } else if (imc <= 26.4) {
+          classificacao = 'Peso normal';
+        } else if (imc <= 27.8) {
+          classificacao = 'Marginalmente acima do peso';
+        } else if (imc <= 31.1) {
+          classificacao = 'Acima do peso ideal';
+        } else {
+          classificacao = 'Obesidade';
+        }
+      }
+
+      divResultado.innerHTML = `
+        <strong>Seu IMC é ${imc.toFixed(2)} kg/m²</strong><br>
+        Classificação (${sexo === 'feminino' ? 'Mulher' : 'Homem'}): <strong>${classificacao}</strong>
+      `;
+      divResultado.classList.remove('oculto');
+    });
+  </script>
+</body>
+</html>
